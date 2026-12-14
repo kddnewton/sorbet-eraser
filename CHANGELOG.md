@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-14
+
+### Added
+
+- The `--output` option to the CLI.
+
 ## [0.7.0] - 2024-02-14
 
 ### Added
@@ -67,7 +73,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 - Require MFA for releasing.
 
-[unreleased]: https://github.com/kddnewton/sorbet-eraser/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/kddnewton/sorbet-eraser/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/kddnewton/sorbet-eraser/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/kddnewton/sorbet-eraser/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/kddnewton/sorbet-eraser/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/kddnewton/sorbet-eraser/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/kddnewton/sorbet-eraser/compare/v0.3.1...v0.4.0
