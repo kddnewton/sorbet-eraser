@@ -6,9 +6,12 @@ require "sorbet/eraser/cli"
 
 if ENV["BENCHMARK"]
   require "benchmark"
+  success = nil
   Benchmark.bm do |x|
-    x.report { Sorbet::Eraser::CLI.start(ARGV) }
+    x.report { success = Sorbet::Eraser::CLI.start(ARGV) }
   end
 else
-  Sorbet::Eraser::CLI.start(ARGV)
+  success = Sorbet::Eraser::CLI.start(ARGV)
 end
+
+exit(success)

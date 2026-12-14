@@ -69,13 +69,19 @@ To erase `sorbet-runtime` code ahead of time, you would either use the CLI provi
 bundle exec sorbet-eraser '**/*.rb'
 ```
 
-It accepts any number of filepaths/patterns on the command line and will modify the source files in place with their erased contents. If you would instead prefer to script it yourself using the Ruby API, you would run:
+The CLI accepts file paths and glob patterns and erases the matching files in place by default. For a single input, use `--output` (or `-o`) to write the erased code to a specific file.
 
-```ruby
-Sorbet::Eraser.erase(source)
+```bash
+bundle exec sorbet-eraser --output=build/user.rb lib/user.rb
 ```
 
-where `source` is a string that represents valid Ruby code.
+For multiple inputs, give `--output` a mapping with one `%` on each side of `=`. The `%` on the left captures part of the input path, including any subdirectories. The `%` on the right inserts that same text into the output path.
+
+```bash
+bundle exec sorbet-eraser --output='lib/%.rb=build/%.rb' 'lib/**/*.rb'
+```
+
+This writes `lib/models/user.rb` to `build/models/user.rb` and creates any missing output directories. Every input must match the mapping and have its own output path.
 
 ### Just in time
 
@@ -86,6 +92,14 @@ require "sorbet/eraser/autoload"
 ```
 
 as soon as possible when your application is first booting. This will hook into the autoload process to erase all `sorbet-runtime` code before it gets passed to Ruby to parse. Note that the tradeoff here is that it eliminates the need for a build step, but slows down your parse/boot time.
+
+### Ruby API
+
+To use the Ruby API, pass a string containing valid Ruby code.
+
+```ruby
+Sorbet::Eraser.erase(source)
+```
 
 ### Runtime structures
 
