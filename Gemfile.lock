@@ -7,16 +7,21 @@ PATH
 GEM
   remote: https://rubygems.org/
   specs:
-    drb (2.2.3)
-    minitest (6.0.6)
+    drb (2.3.0)
+    minitest (6.1.0)
       drb (~> 2.0)
-      prism (~> 1.5)
-    prism (1.9.0)
+      prism (>= 1.5, < 3)
+    prism (2.3.0)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x86_64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
     rake (13.4.2)
 
 PLATFORMS
   arm64-darwin-21
   arm64-darwin-22
+  arm64-darwin-23
+  ruby
   x86_64-darwin-19
   x86_64-darwin-21
   x86_64-linux
@@ -28,4 +33,4 @@ DEPENDENCIES
   sorbet-eraser!
 
 BUNDLED WITH
-   2.4.12
+  4.1.0

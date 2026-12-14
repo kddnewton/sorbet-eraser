@@ -5,13 +5,17 @@ on:
 - pull_request
 
 jobs:
+  ruby-versions:
+    uses: ruby/actions/.github/workflows/ruby_versions.yml@master
+    with:
+      engine: cruby
+      min_version: 3.3
   ci:
+    needs: ruby-versions
     strategy:
       fail-fast: false
       matrix:
-        ruby:
-        - '3.1'
-        - '3.2'
+        ruby: ${{ fromJson(needs.ruby-versions.outputs.versions) }}
     name: CI
     runs-on: ubuntu-latest
     steps:
